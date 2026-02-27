@@ -1,32 +1,25 @@
 package Praktikum03;
+
 import java.util.Scanner;
 
-public class MahasiswaDemo24 {
+public class MataKuliahDemo24 {
     public static void main(String[] args) {
-        Scanner sc = new Scanner (System.in);
-        Mahasiswa24[] arrayOfMahasiswa = new Mahasiswa24[3];
-        String dummy;
+        Scanner sc = new Scanner(System.in);
 
-        for (int i=0; i < 3; i++) {
-            arrayOfMahasiswa[i] = new Mahasiswa24 ();
+        System.out.print("Masukkan jumlah data mata kuliah: ");
+        int jumlahElement = Integer.parseInt(sc.nextLine());
+        
+        MataKuliah24[] arrayOfMataKuliah24 = new MataKuliah24[jumlahElement];
+        for (int i = 0; i < jumlahElement; i++) {
+            System.out.println("Masukkan Data Matakuliah ke-" + (i + 1));
+            arrayOfMataKuliah24[i] = new MataKuliah24(); 
+            arrayOfMataKuliah24[i].tambahData(sc);       
 
-            System.out.println("Masukkan Data Mahasiswa ke-" + (i + 1));
-            System.out.print("NIM   : ");
-            arrayOfMahasiswa[i].nim = sc.nextLine();
-            System.out.print("Nama   : ");
-            arrayOfMahasiswa[i].nama = sc.nextLine();
-            System.out.print("Kelas   : ");
-            arrayOfMahasiswa[i].kelas = sc.nextLine();
-            System.out.print("IPK   : ");
-            dummy = sc.nextLine();
-            arrayOfMahasiswa[i].ipk = Float.parseFloat(dummy);
-            System.out.println("----------------------------");
-        }
-        for (int i=0; i < 3; i++) {
-            System.out.println("Data Mahasiswa ke-" + (i + 1));
-            arrayOfMahasiswa[i].cetakInfo();
-            System.out.println("----------------------------");
-        }
+        System.out.println("\n--- Hasil Input Data Mata Kuliah ---");
+        for (int i = 0; i < jumlahElement; i++) {
+            System.out.println("Data Matakuliah ke-" + (i + 1));
+            arrayOfMataKuliah24[i].cetakInfo();         
+
         sc.close();
     }
 }

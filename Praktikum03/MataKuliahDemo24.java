@@ -1,38 +1,28 @@
 package Praktikum03;
+
 import java.util.Scanner;
 
 public class MataKuliahDemo24 {
     public static void main(String[] args) {
-        Scanner sc = new Scanner (System.in);
-        MataKuliah24[] arrayOfMataKuliah24 = new MataKuliah24[3];
-        String kode, nama, dummy;
-        int sks, jumlahJam;
+        Scanner sc = new Scanner(System.in);
 
-        for (int i=0; i < 3; i++) {
+        System.out.print("Masukkan jumlah data mata kuliah: ");
+        int jumlahElement = Integer.parseInt(sc.nextLine());
+        
+        MataKuliah24[] arrayOfMataKuliah24 = new MataKuliah24[jumlahElement];
+
+        for (int i = 0; i < jumlahElement; i++) {
             System.out.println("Masukkan Data Matakuliah ke-" + (i + 1));
-            System.out.print("Kode       : ");
-            kode = sc.nextLine();
-            System.out.print("Nama       : ");
-            nama = sc.nextLine();
-            System.out.print("Sks        : ");
-            dummy = sc.nextLine();
-            sks = Integer.parseInt(dummy);
-            System.out.print("Jumlah jam :");
-            dummy = sc.nextLine();
-            jumlahJam = Integer.parseInt(dummy);
-            System.out.println("--------------------------");
-
-            arrayOfMataKuliah24[i] = new MataKuliah24(kode, nama, sks, jumlahJam);
+            arrayOfMataKuliah24[i] = new MataKuliah24();
+            arrayOfMataKuliah24[i].tambahData(sc);       
         }
-        for (int i=0; i < 3; i++) {
-            System.out.println("Data Matakuliah ke-" + (i+1));
-            System.out.println("Kode        : " + arrayOfMataKuliah24[i].kode);
-            System.out.println("Nama        : " + arrayOfMataKuliah24[i].nama);
-            System.out.println("Sks         : " + arrayOfMataKuliah24[i].sks);
-            System.out.println("Jumlah jam  : " + arrayOfMataKuliah24[i].jumlahJam);
-            System.out.println("---------------------------------");
 
-            sc.close();
+        System.out.println("\n--- Hasil Input Data Mata Kuliah ---");
+        for (int i = 0; i < jumlahElement; i++) {
+            System.out.println("Data Matakuliah ke-" + (i + 1));
+            arrayOfMataKuliah24[i].cetakInfo();         
         }
+
+        sc.close();
     }
 }
